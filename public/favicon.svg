@@ -1,0 +1,8 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background optimized for dark/light mode browser tabs -->
+  <rect width="100" height="100" rx="20" fill="#000000"/>
+  <!-- Stylized Lightning Bolt -->
+  <path d="M55 10 L25 55 L45 55 L35 90 L75 35 L50 35 L55 10 Z" fill="#a2ff29">
+    <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite" />
+  </path>
+</svg>

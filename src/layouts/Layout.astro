@@ -1,0 +1,65 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Volt Design Studio - A freelance creative agency turning vision into reality through high-impact design and bold digital experiences." } = Astro.props;
+
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+
+		<!-- SEO Meta Tags -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+		<!-- Structured Data (JSON-LD) -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "CreativeWorkSeries",
+				"name": "Volt Design Studio",
+				"description": "Bold Creative Agency",
+				"url": "https://voltstudio.design"
+			}
+		</script>
+	</head>
+	<body class="bg-[#000000] text-slate-100 font-['Space_Grotesk'] selection:bg-[#a2ff29] selection:text-black antialiased">
+		<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+			<slot />
+		</div>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--primary: #a2ff29;
+	}
+	body {
+		font-family: 'Space Grotesk', sans-serif;
+	}
+	.text-outline {
+		-webkit-text-stroke: 1px var(--primary);
+		color: transparent;
+	}
+</style>

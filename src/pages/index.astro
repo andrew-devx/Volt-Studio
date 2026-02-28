@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import Hero from '../components/Hero';
+import PainPoints from '../components/PainPoints';
+import Solutions from '../components/Solutions';
+import Founder from '../components/Founder';
+import Stats from '../components/Stats';
+import Services from '../components/Services';
+import Testimonial from '../components/Testimonial';
+import FAQ from '../components/FAQ';
+import CTA from '../components/CTA';
+import Footer from '../components/Footer';
+import LeadModal from '../components/LeadModal';
+import { Image } from 'astro:assets';
+
+// Import images
+import heroImg from '../assets/hero_notext.png';
+import founderImg from '../assets/founder.jpg';
+import testimonialImg from '../assets/testimonial.jpg';
+---
+
+<Layout title="Volt Design Studio | High-Voltage Branding & Creative Agency">
+	<Navbar client:load />
+	<main>
+		<Hero client:visible>
+			<Image 
+				src={heroImg} 
+				alt="Premium futuristic agency hero background" 
+				className="w-full h-full object-cover"
+				quality="max"
+				loading="eager"
+			/>
+		</Hero>
+		
+		<PainPoints id="process" client:visible />
+		
+		<Solutions client:visible />
+
+		<Founder id="about" client:visible>
+			<Image 
+				src={founderImg} 
+				alt="High contrast black and white portrait of agency founder" 
+				className="w-full h-full object-cover grayscale contrast-150"
+				quality="mid"
+			/>
+		</Founder>
+
+		<Stats client:visible />
+
+		<Services id="services" client:visible />
+
+		<Testimonial client:visible>
+			<Image 
+				src={testimonialImg} 
+				alt="Professional portrait of Sarah Mitchell" 
+				className="w-full h-full object-cover grayscale"
+				width={64}
+				height={64}
+			/>
+		</Testimonial>
+
+		<FAQ client:visible />
+
+		<CTA id="contact" client:visible />
+	</main>
+	<Footer client:visible />
+	<LeadModal client:load />
+</Layout>
